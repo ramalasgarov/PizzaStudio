@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>FORNO — Pizzanı özün hazırla</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <svg style="position:absolute;width:0;height:0" aria-hidden="true">
+        <filter id="rough">
+            <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4" />
+            <feDisplacementMap in="SourceGraphic" scale="5" />
+        </filter>
+    </svg>
+    <header><a class="logo" href="#">FORNO</a>
+        <nav><a href="#lab">Laboratoriya</a><a href="#menu">Menyu</a><a href="#more">İçki və yan məhsullar</a></nav>
+        <button id="cartBtn" class="btn">Səbət <b id="cnt">0</b></button>
+    </header>
+    <section class="hero">
+        <h1>Pizzanı özün hazırla.<br>Gördüyün pizza qapına gəlsin.</h1>
+        <p>Xəmiri, sousu, pendiri və hər dilimin üstünü sən seç. Pizza ekranda elə görünür ki, sifarişdə də elə olacaq.
+        </p>
+        <a class="btn pri" href="#lab">Hazırlamağa başla</a>
+    </section>
+    <section id="lab" class="lab">
+        <div class="stagecol">
+            <div id="stage" class="stage" title="Fırlatmaq üçün sürüşdür">
+                <div id="pz" class="pz"></div>
+            </div>
+            <div class="tools"><button id="sl" class="chip">Dilimlərə böl</button><label>Zoom <input id="zm"
+                        type="range" min=".8" max="1.3" step=".05" value="1"></label></div>
+            <div class="bar">
+                <div>
+                    <div class="price" id="price"></div>
+                    <div class="sub" id="meta"></div>
+                </div>
+                <div class="bbtn"><button id="saveR" class="btn">Resepti saxla</button><button id="addP"
+                        class="btn pri">Səbətə əlavə et</button></div>
+            </div>
+            <div id="recs" class="recs"></div>
+        </div>
+        <div class="opts">
+            <h2>Ölçü</h2>
+            <div id="o-size" class="row"></div>
+            <h2>Xəmir</h2>
+            <div id="o-dough" class="row"></div>
+            <h2>Sous</h2>
+            <div id="o-sauce" class="row"></div>
+            <h2>Pendir</h2>
+            <div id="o-cheese" class="row"></div>
+            <h2>İnqrediyentlər</h2>
+            <div class="filt"><input id="q" type="search" placeholder="İnqrediyent axtar">
+                <div class="tabs" id="tt"><button data-c="" class="on">Hamısı</button><button
+                        data-c="Ət">Ət</button><button data-c="Tərəvəz">Tərəvəz</button><button
+                        data-c="Əlavə">Əlavə</button></div>
+            </div>
+            <div id="o-top" class="row"></div>
+        </div>
+    </section>
+    <section id="menu" class="wrap">
+        <div class="sh">
+            <h2>Hazır menyu</h2>
+            <div class="tabs" id="mt"><button data-f="" class="on">Hamısı</button><button
+                    data-f="fav">Sevimlilər</button></div><button id="cmpBtn" class="chip">Müqayisə et (<span
+                    id="cc">0</span>)</button>
+        </div>
+        <div id="mgrid" class="grid"></div>
+    </section>
+    <section id="more" class="wrap">
+        <div class="sh">
+            <h2>İçki, yan məhsul və desert</h2>
+            <div class="tabs" id="ot"></div>
+        </div>
+        <div id="ogrid" class="grid small"></div>
+    </section>
+    <footer>FORNO — demo layihə. Sifarişlər heç bir restorana göndərilmir.</footer>
+    <aside id="cart">
+        <div class="ch">
+            <h2>Səbət</h2><button id="cx" class="chip">Bağla</button>
+        </div>
+        <div id="items"></div>
+        <div id="sum"></div>
+        <div class="promo"><input id="pc" placeholder="Promo kod (FORNO10)"><button id="pa" class="btn">Tətbiq
+                et</button></div>
+        <div class="form"><input id="ph" type="tel" placeholder="Telefon: +994 50 000 00 00"><input id="ad"
+                placeholder="Çatdırılma ünvanı"><textarea id="nt" rows="2" placeholder="Qeyd"></textarea></div>
+        <button id="ord" class="btn pri wide">Demo sifariş ver</button><button id="clr" class="link">Səbəti
+            təmizlə</button>
+    </aside>
+    <div id="ov"></div>
+    <dialog id="dlg"></dialog>
+    <div id="toast"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
