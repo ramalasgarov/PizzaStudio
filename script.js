@@ -38,13 +38,13 @@ function piece(t, x, y, a, R, zo) {
     const z = zo || t[8]; let col = t[6], g;
     if (t[0] === 'bib' && R() < .5) col = '#f0b82a';
     switch (t[5]) {
-        case 'disc': g = `<circle r="${z}" fill="${col}" stroke="#0004"/><circle cx="-3" cy="-2" r="1.6" fill="#0005"/><circle cx="3" cy="2" r="1.4" fill="#0005"/><circle cx="2" cy="-4" r="1.2" fill="#fff3"/>`; break;
+        case 'disc': g = `<circle r="${z}" fill="${t[0] === 'pep' || t[0] === 'xpep' ? 'url(#pepGrad)' : col}" stroke="#5b1b13" stroke-width=".8"/><circle cx="${-z * .22}" cy="${-z * .2}" r="${z * .18}" fill="#f7a078" opacity=".48"/><circle cx="${z * .3}" cy="${z * .2}" r="${z * .14}" fill="#42150f" opacity=".55"/><circle cx="${-z * .35}" cy="${z * .35}" r="${z * .1}" fill="#42150f" opacity=".5"/>`; break;
         case 'tom': g = `<circle r="${z}" fill="${col}" stroke="#a3200e"/><circle r="${z * .6}" fill="#f0705a" opacity=".6"/>`; break;
         case 'ring': g = `<circle r="${z}" fill="none" stroke="${col}" stroke-width="${z * .5}"/>`; break;
         case 'thin': g = `<circle r="${z}" fill="none" stroke="${col}" stroke-width="1.6" opacity=".85"/>`; break;
         case 'strip': g = `<rect x="${-z}" y="${-z * .3}" width="${z * 2}" height="${z * .6}" rx="${z * .3}" fill="${col}" stroke="#0003"/>`; break;
         case 'leaf': g = `<path d="M${-z} 0Q0 ${-z * .8} ${z} 0Q0 ${z * .8} ${-z} 0Z" fill="${col}" stroke="#0004"/><path d="M${-z} 0L${z} 0" stroke="#0004"/>`; break;
-        case 'chunk': g = `<ellipse rx="${z}" ry="${z * .75}" fill="${col}" stroke="#0004"/><ellipse cx="${-z * .25}" cy="${-z * .25}" rx="${z * .4}" ry="${z * .25}" fill="#fff" opacity=".25"/>`; break;
+        case 'chunk': g = `<path d="M${-z} ${-z * .1} Q${-z * .9} ${-z * .8} ${-z * .25} ${-z * .7} Q${z * .6} ${-z} ${z} ${-z * .15} Q${z * .9} ${z * .65} ${z * .1} ${z * .72} Q${-z * .8} ${z * .7} ${-z} ${-z * .1}Z" fill="${col}" stroke="#70452a" stroke-width=".7"/><path d="M${-z * .4} ${-z * .3}Q0 ${-z * .65} ${z * .45} ${-z * .18}" fill="none" stroke="#fff" stroke-width="${z * .12}" opacity=".28"/>`; break;
         case 'mush': g = `<path d="M${-z} 0Q${-z} ${-z} 0 ${-z}Q${z} ${-z} ${z} 0Z" fill="${col}" stroke="#a88a62"/><rect x="${-z * .3}" width="${z * .6}" height="${z * .7}" fill="#efe5d0" stroke="#a88a62"/>`; break;
         case 'shrimp': g = `<path d="M${-z} ${z * .4}Q${-z} ${-z} ${z * .3} ${-z * .6}Q${z} ${-z * .2} ${z * .5} ${z * .6}" fill="none" stroke="${col}" stroke-width="${z * .55}" stroke-linecap="round"/>`; break;
         case 'cheese': g = `<circle r="8" fill="${col}"/><circle r="3" cx="2" cy="-2" fill="#f2d98a"/>`; break;
@@ -61,26 +61,63 @@ function icon(t) {
 }
 function pizzaSVG(c, slices) {
     const d = DM[c.dough], s = SM[c.sauce], R = rng(11), sr = d[5], has = i => c.top.includes(i);
-    let o = `<svg viewBox="-112 -112 224 224"><circle r="109" fill="#2a1b12"/><circle r="100" fill="${d[6]}" filter="url(#rough)"/><circle r="94" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="5"/>`;
-    for (let i = 0; i < 36; i++) { const a = R() * 6.283, r = sr + 2 + R() * (97 - sr); o += `<circle cx="${(Math.cos(a) * r).toFixed(1)}" cy="${(Math.sin(a) * r).toFixed(1)}" r="${(1.5 + R() * 3).toFixed(1)}" fill="#4a220c" opacity=".5"/>` }
-    if (c.dough === 'pkenar') o += `<circle r="91" fill="none" stroke="#f6dc8e" stroke-width="4" stroke-dasharray="7 3" opacity=".8"/>`;
-    if (has('xken')) o += `<circle r="93" fill="none" stroke="${s[4]}" stroke-width="4" stroke-dasharray="3 3" opacity=".85"/>`;
-    o += `<circle r="${sr}" fill="${s[4]}" filter="url(#rough)"/>`;
-    if (c.cheese.length) {
-        const L = has('xmoz') ? 1.7 : 1, n = Math.round(46 * L), cs = c.cheese.map(i => CM[i][4]);
-        for (let i = 0; i < n; i++) { const a = R() * 6.283, r = Math.sqrt(R()) * (sr - 6); o += `<circle cx="${(Math.cos(a) * r).toFixed(1)}" cy="${(Math.sin(a) * r).toFixed(1)}" r="${(9 + R() * 11).toFixed(1)}" fill="${cs[i % cs.length]}" opacity=".88" filter="url(#rough)"/>` }
-        for (let i = 0; i < Math.round(16 * L); i++) { const a = R() * 6.283, r = Math.sqrt(R()) * (sr - 6); o += `<circle cx="${(Math.cos(a) * r).toFixed(1)}" cy="${(Math.sin(a) * r).toFixed(1)}" r="${(2 + R() * 3).toFixed(1)}" fill="#d99a3a" opacity=".55"/>` }
-        if (c.cheese.includes('gor')) for (let i = 0; i < 12; i++) { const a = R() * 6.283, r = Math.sqrt(R()) * (sr - 8); o += `<circle cx="${(Math.cos(a) * r).toFixed(1)}" cy="${(Math.sin(a) * r).toFixed(1)}" r="1.6" fill="#6b8a9a"/>` }
+    const f = v => Number(v).toFixed(1);
+    let o = `<svg viewBox="-116 -116 232 232" role="img" aria-label="Seçilmiş inqrediyentlərlə pizza">
+              <defs>
+                <radialGradient id="crustGrad" cx="38%" cy="30%" r="75%"><stop stop-color="#f5d28b"/><stop offset=".48" stop-color="${d[6]}"/><stop offset=".82" stop-color="#a85e2c"/><stop offset="1" stop-color="#633018"/></radialGradient>
+                <radialGradient id="sauceGrad" cx="42%" cy="34%" r="75%"><stop stop-color="#ed6840"/><stop offset=".55" stop-color="${s[4]}"/><stop offset="1" stop-color="#7d1c12"/></radialGradient>
+                <radialGradient id="pepGrad" cx="32%" cy="25%" r="80%"><stop stop-color="#e96b4c"/><stop offset=".5" stop-color="#b52a1e"/><stop offset="1" stop-color="#68180f"/></radialGradient>
+                <filter id="pizzaShadow"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feOffset in="b" dy="5" result="o"/><feComponentTransfer in="o"><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <clipPath id="pizzaClip"><circle r="99"/></clipPath>
+              </defs>
+              <ellipse cy="8" rx="108" ry="106" fill="#080503" opacity=".55"/>
+              <circle r="105" fill="#21140d" filter="url(#pizzaShadow)"/>
+              <circle r="101" fill="url(#crustGrad)" stroke="#6d371b" stroke-width="2"/>
+              <circle r="96" fill="none" stroke="#f8d99c" stroke-opacity=".38" stroke-width="2"/>
+              <g clip-path="url(#pizzaClip)">`;
+    // Irregular baked blisters on the cornicione
+    for (let i = 0; i < 76; i++) {
+        const a = R() * Math.PI * 2, rr = 88 + R() * 10, x = Math.cos(a) * rr, y = Math.sin(a) * rr, rad = 1.1 + R() * 3.5;
+        o += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(rad * (1 + R() * .7))}" ry="${f(rad * .65)}" fill="${R() > .42 ? '#642d16' : '#fff0bd'}" opacity=".36"/>`;
     }
-    if (has('xsous')) { let p = ''; for (let k = 0; k < 70; k++) { const a = k * .55, r = k * 1.05; p += (k ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1) } o += `<path d="${p}" fill="none" stroke="${s[4]}" stroke-width="3" opacity=".8"/>` }
+    o += `<circle r="${sr}" fill="url(#sauceGrad)" stroke="#7b2116" stroke-width="1.2"/>`;
+    for (let i = 0; i < 24; i++) {
+        const a = R() * Math.PI * 2, rr = Math.sqrt(R()) * (sr - 5), x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+        o += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(2 + R() * 4)}" ry="${f(1.2 + R() * 2)}" fill="${R() > .5 ? '#ff9a66' : '#8e2117'}" opacity=".22"/>`;
+    }
+    if (c.dough === 'pkenar') o += `<circle r="91" fill="none" stroke="#fff0b7" stroke-width="7"/><circle r="91" fill="none" stroke="#d59a45" stroke-width="2" stroke-dasharray="3 4"/>`;
+    if (has('xken')) o += `<circle r="94" fill="none" stroke="${s[4]}" stroke-width="4" stroke-dasharray="3 3"/>`;
+    if (c.cheese.length) {
+        const L = has('xmoz') ? 1.55 : 1, count = Math.round(36 * L), cs = c.cheese.map(id => CM[id][4]);
+        for (let i = 0; i < count; i++) {
+            const a = R() * Math.PI * 2, rr = Math.sqrt(R()) * (sr - 7), x = Math.cos(a) * rr, y = Math.sin(a) * rr, rx = 5 + R() * 9, ry = 4 + R() * 7, fill = cs[i % cs.length];
+            o += `<path d="M${f(x - rx)} ${f(y)} C${f(x - rx)} ${f(y - ry)} ${f(x + rx * .45)} ${f(y - ry * 1.2)} ${f(x + rx)} ${f(y - ry * .15)} C${f(x + rx * 1.15)} ${f(y + ry * .7)} ${f(x - rx * .25)} ${f(y + ry)} ${f(x - rx)} ${f(y)}Z" fill="${fill}" stroke="#c68b3b" stroke-width=".7" opacity=".92"/>`;
+            o += `<ellipse cx="${f(x - rx * .25)}" cy="${f(y - ry * .35)}" rx="${f(rx * .28)}" ry="${f(ry * .18)}" fill="#fffdf0" opacity=".42"/>`;
+        }
+        for (let i = 0; i < 34; i++) { const a = R() * Math.PI * 2, rr = Math.sqrt(R()) * (sr - 8); o += `<circle cx="${f(Math.cos(a) * rr)}" cy="${f(Math.sin(a) * rr)}" r="${f(1 + R() * 2.2)}" fill="${R() > .5 ? '#b96b25' : '#fff0b2'}" opacity=".32"/>`; }
+    }
+    if (has('xsous')) {
+        let path = ''; for (let k = 0; k < 70; k++) { const a = k * .55, r = k * .98; path += (k ? 'L' : 'M') + f(Math.cos(a) * r) + ' ' + f(Math.sin(a) * r); }
+        o += `<path d="${path}" fill="none" stroke="${s[4]}" stroke-width="2.8" opacity=".82"/>`;
+    }
     const ids = new Set(c.top); if (has('xpep')) ids.add('pep');
     TOP.filter(t => ids.has(t[0]) && t[7]).forEach((t, j) => {
-        const n = Math.round(t[7] * (t[0] === 'pep' && has('xpep') ? 1.8 : 1)), rad = sr - 8;
-        for (let i = 0; i < n; i++) { const r = Math.sqrt((i + .5) / n) * rad + (R() - .5) * 4, a = i * 2.39996 + j * 1.3 + R() * .4; o += piece(t, Math.cos(a) * r, Math.sin(a) * r, R() * 360, R) }
+        const n = Math.round(t[7] * (t[0] === 'pep' && has('xpep') ? 1.65 : 1)), rad = sr - 9;
+        for (let i = 0; i < n; i++) { const rr = Math.sqrt((i + .5) / n) * rad + (R() - .5) * 4, a = i * 2.39996 + j * 1.3 + R() * .42; o += piece(t, Math.cos(a) * rr, Math.sin(a) * rr, R() * 360, R); }
     });
-    if (slices) for (let i = 0; i < (c.size + 3) * 2; i++) { const a = i * Math.PI / ((c.size + 3)); o += `<line x2="${(Math.cos(a) * 101).toFixed(1)}" y2="${(Math.sin(a) * 101).toFixed(1)}" stroke="#1a0f08" stroke-width="1.4" opacity=".75"/>` }
+    if (has('rey') || has('ruk')) {
+        const herb = has('rey') ? '#287b32' : '#3d8b36';
+        for (let i = 0; i < (has('rey') ? 6 : 4); i++) {
+            const a = i * 2.4 + .3, rr = 22 + R() * 40, x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+            o += `<g transform="translate(${f(x)} ${f(y)}) rotate(${Math.round(a * 57)})"><path d="M-2 0 Q-1 -10 7 -12 Q12 -4 2 2 Q-4 5 -2 0Z" fill="${herb}" stroke="#174b20" stroke-width=".8"/><path d="M-2 0L7 -10" stroke="#a5d47a" stroke-width=".7"/></g>`;
+        }
+    }
+    for (let i = 0; i < 18; i++) { const a = R() * Math.PI * 2, rr = 94 + R() * 4, x = Math.cos(a) * rr, y = Math.sin(a) * rr; o += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(1.5 + R() * 2.4)}" ry="${f(2 + R() * 3)}" fill="#48200f" opacity=".38"/>`; }
+    o += `</g><circle r="100" fill="none" stroke="#ffe2a8" stroke-opacity=".16" stroke-width="1"/>`;
+    if (slices) { for (let i = 0; i < SL[c.size]; i++) { const a = i * Math.PI * 2 / SL[c.size] - Math.PI / 2; o += `<line x1="0" y1="0" x2="${f(Math.cos(a) * 100)}" y2="${f(Math.sin(a) * 100)}" stroke="#5c2d17" stroke-width="1.35" opacity=".68"/>`; } }
     return o + '</svg>';
 }
+
 const calc = c => {
     const z = SIZES[c.size], d = DM[c.dough], s = SM[c.sauce]; let p = z.p + d[3] + s[2], k = z.k + d[4] + s[3];
     c.cheese.forEach(i => { p += CM[i][2]; k += CM[i][3] }); c.top.forEach(i => { p += TM[i][3]; k += TM[i][4] }); return { p, k }
@@ -117,6 +154,14 @@ $('#tt').onclick = e => { const b = e.target.closest('button'); if (!b) return; 
 $('#q').oninput = e => { query = e.target.value; renderOpts() };
 $('#sl').onclick = e => { slices = !slices; e.target.classList.toggle('on', slices); update() };
 $('#zm').oninput = applyT;
+const fireToggle = $('#fireToggle');
+fireToggle.onclick = () => {
+    const active = !st.classList.contains('fire-off');
+    st.classList.toggle('fire-off', active);
+    fireToggle.classList.toggle('on', !active);
+    fireToggle.setAttribute('aria-pressed', String(!active));
+    fireToggle.textContent = active ? '🔥 Ocaq: söndürülüb' : '🔥 Ocaq: aktiv';
+};
 const st = $('#stage');
 st.onpointerdown = e => { const r = st.getBoundingClientRect(); drag = { a: Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2), r0: rot }; st.setPointerCapture(e.pointerId); $('#pz').classList.add('drag') };
 st.onpointermove = e => { if (!drag) return; const r = st.getBoundingClientRect(), a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2); rot = drag.r0 + (a - drag.a) * 180 / Math.PI; applyT() };
@@ -175,7 +220,6 @@ $('#ord').onclick = () => {
     cart = []; promo = null; persist(); open(false)
 };
 
-// ---------- Ümumi hadisələr ----------
 function dialog(h) { const d = $('#dlg'); d.innerHTML = h + '<br><button class="btn" data-a="close">Bağla</button>'; d.showModal() }
 let tm; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tm); tm = setTimeout(() => t.classList.remove('show'), 1900) }
 document.addEventListener('click', e => {

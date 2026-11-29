@@ -624,6 +624,131 @@ dialog .btn {
     transform: translate(-50%, 0)
 }
 
+
+.stage {
+    position: relative;
+    isolation: isolate;
+    box-shadow: inset 0 0 42px #0009, 0 22px 55px #0007;
+}
+
+.flames {
+    position: absolute;
+    z-index: 1;
+    left: 13%;
+    right: 13%;
+    bottom: 0;
+    height: 30%;
+    pointer-events: none;
+    opacity: .88;
+    filter: blur(1px);
+    background: linear-gradient(0deg, #ff4b12 0%, #ff9a22 38%, #ffe18a 58%, transparent 78%);
+    clip-path: polygon(0 100%, 0 58%, 7% 72%, 13% 22%, 19% 68%, 27% 8%, 34% 70%, 43% 28%, 50% 76%, 59% 12%, 66% 68%, 75% 25%, 82% 73%, 90% 18%, 95% 66%, 100% 48%, 100% 100%);
+    animation: flameDance .72s ease-in-out infinite alternate;
+}
+
+.stage.fire-off .flames {
+    opacity: 0;
+    animation: none;
+}
+
+@keyframes flameDance {
+    from {
+        transform: scaleY(.88) skewX(-2deg);
+        filter: blur(1px)
+    }
+
+    to {
+        transform: scaleY(1.08) skewX(2deg);
+        filter: blur(2px)
+    }
+}
+
+.stage::before,
+.stage::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    left: 7%;
+    right: 7%;
+    bottom: 1%;
+    height: 31%;
+    border-radius: 50%;
+    filter: blur(13px);
+    background: radial-gradient(ellipse at 50% 100%, #fff4a8 0 4%, #ffb02e 12%, #ff5a16 34%, #b91e0b88 58%, transparent 76%);
+    animation: emberGlow 1.8s ease-in-out infinite alternate;
+}
+
+.stage::after {
+    left: 15%;
+    right: 15%;
+    height: 26%;
+    filter: blur(5px);
+    opacity: .72;
+    background: radial-gradient(ellipse at 50% 100%, #fff7c2 0 3%, #ffcf55 10%, #ff6b1b 28%, transparent 70%);
+    animation-duration: .95s;
+    animation-direction: alternate-reverse;
+}
+
+.pz {
+    position: relative;
+    z-index: 2;
+}
+
+.stage.fire-off::before,
+.stage.fire-off::after {
+    opacity: 0;
+    animation: none;
+}
+
+.fire-label {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 13px;
+    transform: translateX(-50%);
+    color: #ffd49b;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 8px #ff5a16;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.photo-note {
+    color: var(--mut);
+    font-size: .76rem;
+    margin-top: 9px;
+}
+
+.photo-note a {
+    color: #f3b36d;
+}
+
+.pc {
+    background: linear-gradient(155deg, #2b1b12, #1b110c 78%);
+    box-shadow: 0 12px 30px #0002;
+}
+
+.pc:hover {
+    transform: translateY(-3px);
+    border-color: #8d512b;
+    transition: transform .2s, border-color .2s;
+}
+
+@keyframes emberGlow {
+    from {
+        transform: scaleX(.92) scaleY(.88);
+        opacity: .58
+    }
+
+    to {
+        transform: scaleX(1.08) scaleY(1.12);
+        opacity: .98
+    }
+}
+
 @media(max-width:900px) {
     nav {
         display: none

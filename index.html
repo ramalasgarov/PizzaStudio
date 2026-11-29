@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>FORNO — Pizzanı özün hazırla</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
@@ -28,9 +28,9 @@
     <section id="lab" class="lab">
         <div class="stagecol">
             <div id="stage" class="stage" title="Fırlatmaq üçün sürüşdür">
-                <div id="pz" class="pz"></div>
+                <div class="flames" aria-hidden="true"></div><div id="pz" class="pz"></div><span class="fire-label" aria-hidden="true">FORNO · odun alovu</span>
             </div>
-            <div class="tools"><button id="sl" class="chip">Dilimlərə böl</button><label>Zoom <input id="zm"
+            <div class="tools"><button id="sl" class="chip">Dilimlərə böl</button><button id="fireToggle" class="chip on" type="button" aria-pressed="true">🔥 Ocaq: aktiv</button><label>Zoom <input id="zm"
                         type="range" min=".8" max="1.3" step=".05" value="1"></label></div>
             <div class="bar">
                 <div>
@@ -76,7 +76,9 @@
         </div>
         <div id="ogrid" class="grid small"></div>
     </section>
-    <footer>FORNO — demo layihə. Sifarişlər heç bir restorana göndərilmir.</footer>
+    <footer>FORNO — demo layihə. Sifarişlər heç bir restorana göndərilmir.
+        <div class="photo-note">Vizual ilham: <a href="https://unsplash.com/s/photos/neapolitan-pizza" target="_blank" rel="noopener noreferrer">Neapolitan pizza fotoqrafiyası · Unsplash</a>. Pizza vizualları interaktiv SVG ilə yaradılır.</div>
+    </footer>
     <aside id="cart">
         <div class="ch">
             <h2>Səbət</h2><button id="cx" class="chip">Bağla</button>
@@ -93,7 +95,9 @@
     <div id="ov"></div>
     <dialog id="dlg"></dialog>
     <div id="toast"></div>
-    <script src="script.js"></script>
+    <script src="./script.js">
+        
+    </script>
 </body>
 
 </html>
